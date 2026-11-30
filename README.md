@@ -19,6 +19,9 @@ at every step, alongside an LLM-as-judge eval harness for reply and triage quali
 full eval also serves as a regression gate: the eval harness checks each
 run against fixed quality floors, and the gate is run on demand.
 
+**Architecture and design decisions:** [docs/architecture.md](docs/architecture.md)
+- request flow, the key decisions, measured costs, and honest limitations.
+
 This was built for a fictional SaaS company ("OmniFlow") as a portfolio capstone. It
 demonstrates defensive ingestion, a retrieval gate that can refuse to answer, tiered
 inference with fallback, and measured routing.
