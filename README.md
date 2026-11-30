@@ -7,7 +7,7 @@ and measured API costs.
 
 ![System demo](docs/demo.gif)
 
-*The Streamlit app on two golden-set tickets: the HubSpot
+*Two golden-set tickets through the pipeline: the HubSpot
 webhook failure auto-routes (confidence 0.95), while the
 parquet-export feature request escalates to a human queue
 at the same confidence - policy routing, not model mood.*
@@ -212,7 +212,7 @@ cd case-support-copilot
 pip install -r requirements.txt
 # create capstone/.env with:  GEMINI_API_KEY=...   (and OPENAI_API_KEY=... for eval)
 cd capstone
-streamlit run app.py        # the UI: submit a ticket, see routing + trace
+uvicorn app:app             # the API: POST a ticket to /tickets, see routing + trace
 python main.py              # runs the 10-case golden benchmark
 python metrics.py           # latency / routing report from telemetry_events.jsonl
 ```
@@ -220,7 +220,7 @@ python metrics.py           # latency / routing report from telemetry_events.jso
 ## Stack
 
 Python 3.12 · google-genai · Pydantic v2 · NumPy (in-memory cosine index) ·
-Streamlit · python-dotenv · OpenAI Responses API via stdlib `urllib` (judge only, no SDK)
+FastAPI · python-dotenv · OpenAI Responses API via stdlib `urllib` (judge only, no SDK)
 
 ## Layout
 
