@@ -16,8 +16,8 @@ A RAG-grounded support-triage system: it validates an incoming ticket, retrieves
 matching runbook from a knowledge base, has an LLM classify and draft a grounded reply, and
 routes the ticket to an automated handling queue or a human review queue. Telemetry exists
 at every step, alongside an LLM-as-judge eval harness for reply and triage quality. The
-full eval also runs as a Kestra regression gate (see `orchestration/`);
-its daily trigger currently ships disabled, and it is run manually.
+full eval also serves as a regression gate: the eval harness checks each
+run against fixed quality floors, and the gate is run on demand.
 
 This was built for a fictional SaaS company ("OmniFlow") as a portfolio capstone. It
 demonstrates defensive ingestion, a retrieval gate that can refuse to answer, tiered
@@ -229,7 +229,6 @@ Streamlit · python-dotenv · OpenAI Responses API via stdlib `urllib` (judge on
 - `capstone/eval/` — LLM-as-judge harness (`judge.py`, `rubrics.py`), the
   50-case golden set, the eval runner, per-run dashboards, and the
   regression-gate script (`check_thresholds.py`)
-- `orchestration/` — the Kestra regression-gate flow and its runbook
 - `capstone/kb/` — the 10 runbooks
 
 ## Limitations — read this before the code
