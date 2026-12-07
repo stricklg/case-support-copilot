@@ -28,6 +28,16 @@ inference with fallback, and measured routing.
 
 Not included: a real CRM system at the end — the dispatch targets are mocks (see Limitations).
 
+## Measured results
+
+From the verified run of Nov 2, 2026, on the 50-case golden set (every run is published on the eval dashboards):
+
+- Routing accuracy 86% (pre-set floor: 80%)
+- Reply quality 3.27 of 5, LLM-as-judge (floor: 2.7)
+- Triage quality 4.42 of 5, LLM-as-judge (floor: 3.8)
+- Cost: $0.3121 per full eval run; $0.000814 per automated ticket vs. $0.000009 per gate-deflected ticket
+- 43 offline pytest tests, zero API calls, about 2 seconds; GitHub Actions CI green
+
 ## The problem
 
 Support triage is repetitive and can take up a lot of work hours, but automation with AI
